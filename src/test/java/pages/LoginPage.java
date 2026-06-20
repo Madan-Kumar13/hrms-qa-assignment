@@ -1,37 +1,37 @@
 package pages;
 
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
 
 public class LoginPage {
 
-    WebDriver driver;
+    private WebDriver driver;
 
-    public LoginPage(WebDriver driver){
+    // Locators
+    private By username = By.name("username");
+    private By password = By.name("password");
+    private By loginBtn = By.xpath("//button[@type='submit']");
 
-        this.driver=driver;
-
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
     }
 
-    By username=
-            By.name("username");
-
-    By password=
-            By.name("password");
-
-    By login=
-            By.xpath("//button");
-
-    public void login(){
-
-        driver.findElement(username)
-                .sendKeys("Admin");
-
-        driver.findElement(password)
-                .sendKeys("admin123");
-
-        driver.findElement(login)
-                .click();
-
+    public void enterUsername(String user) {
+        driver.findElement(username).sendKeys(user);
     }
 
+    public void enterPassword(String pass) {
+        driver.findElement(password).sendKeys(pass);
+    }
+
+    public void clickLogin() {
+        driver.findElement(loginBtn).click();
+    }
+
+    // Combined method fixes the compilation error
+    public void login(String user, String pass) {
+        enterUsername(user);
+        enterPassword(pass);
+        clickLogin();
+    }
 }

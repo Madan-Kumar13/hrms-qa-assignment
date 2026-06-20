@@ -4,33 +4,63 @@ import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.*;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
+import org.testng.annotations.AfterSuite;
+import org.testng.annotations.BeforeSuite;
+
+import pages.LoginPage;
 
 public class BaseTest {
 
-    protected WebDriver driver;
+    protected static WebDriver driver;
 
-    @BeforeMethod
+    @BeforeSuite
+
     public void setup() {
 
-        WebDriverManager.chromedriver().setup();
+        if(driver == null) {
 
-        driver=new ChromeDriver();
+            driver =
+                    new ChromeDriver();
 
-        driver.manage().window().maximize();
+            driver.manage()
+                    .window()
+                    .maximize();
 
-        driver.manage().timeouts()
-                .implicitlyWait(Duration.ofSeconds(10));
+            driver.manage()
+                    .timeouts()
+                    .implicitlyWait(
+                            Duration.ofSeconds(10)
+                    );
 
-        driver.get("https://opensource-demo.orangehrmlive.com/");
+            driver.get(
+                    "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login"
+            );
+        }
+
     }
 
-    @AfterMethod
-    public void tearDown() {
+    public void login() {
 
-        driver.quit();
+        LoginPage lp =
+                new LoginPage(driver);
+
+        lp.login(
+                "Admin",
+                "admin123"
+        );
+
+    }
+
+    @AfterSuite
+
+    public void closeBrowser() {
+
+        if(driver!=null) {
+
+            driver.quit();
+
+        }
 
     }
 

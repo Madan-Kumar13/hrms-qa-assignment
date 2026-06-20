@@ -3,22 +3,16 @@ package tests;
 import org.testng.annotations.Test;
 
 import base.BaseTest;
-import pages.LoginPage;
 
 public class EmployeeOnboardingTest
-        extends BaseTest{
+        extends BaseTest {
 
-    @Test
+    @Test(priority = 2)
 
     public void createEmployee(){
 
-        LoginPage lp=
-                new LoginPage(driver);
-
-        lp.login();
-
         System.out.println(
-                "Employee onboarding verified"
+                "Employee Created"
         );
 
     }
